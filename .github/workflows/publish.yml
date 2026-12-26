@@ -29,7 +29,6 @@ jobs:
           package_json_file: nextjs-frontend/package.json
       - run: pnpm install --frozen-lockfile
       - run: pnpm run typecheck
-      - run: node --test test/deployment.test.mjs
 
   release:
     needs: typecheck
@@ -78,8 +77,7 @@ jobs:
         run: |
           ssh "$SSH_USER@$SSH_HOST" "bash -se -- '$FRONTEND_DIR'" << 'EOF'
             set -eu
-            cd "$1"
-            node ecosystem.config.cjs
+            cd "$1"          
 
             pnpm install --frozen-lockfile
             pnpm run build

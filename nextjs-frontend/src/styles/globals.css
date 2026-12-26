@@ -63,3 +63,15 @@ main {
     display: none;
   }
 }
+
+.cookie-consent,
+.cookie-consent-settings {
+  --brand-blue: var(--ink);
+  --brand-blue-light: var(--primary);
+}
+
+/* Keep the policy readable while the visitor is still deciding. */
+body:has(main #cookies) .cookie-consent {
+  position: static;
+  margin: 1rem auto;
+}

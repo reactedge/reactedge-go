@@ -3,3 +3,4 @@ allowBuilds:
   unrs-resolver: false
 minimumReleaseAgeExclude:
   - '@reactedge/categoryfaq@0.0.5'
+  - '@reactedge/cookie-consent@1.3.1'

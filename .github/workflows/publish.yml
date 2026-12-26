@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: reactedge-go-production
+  group: ${{ github.repository }}-production
   cancel-in-progress: false
 
 jobs:
@@ -29,6 +29,7 @@ jobs:
           package_json_file: nextjs-frontend/package.json
       - run: pnpm install --frozen-lockfile
       - run: pnpm run typecheck
+      - run: node --test test/deployment.test.mjs
 
   release:
     needs: typecheck
@@ -38,6 +39,7 @@ jobs:
     env:
       SSH_HOST: ${{ secrets.WIDGET_SSH_HOST }}
       SSH_USER: ${{ secrets.WIDGET_SSH_USER }}
+      FRONTEND_DIR: /var/www/${{ github.event.repository.name }}/nextjs-frontend
 
     steps:
       - name: Checkout
@@ -70,16 +72,17 @@ jobs:
             --exclude "node_modules" \
             --exclude ".next" \
             nextjs-frontend/ \
-            "$SSH_USER@$SSH_HOST:/var/www/reactedge-go/nextjs-frontend/"
+            "$SSH_USER@$SSH_HOST:$FRONTEND_DIR/"
 
       - name: Install, build and restart
         run: |
-          ssh "$SSH_USER@$SSH_HOST" 'bash -se' << 'EOF'
+          ssh "$SSH_USER@$SSH_HOST" "bash -se -- '$FRONTEND_DIR'" << 'EOF'
             set -eu
-            cd /var/www/reactedge-go/nextjs-frontend
+            cd "$1"
+            node ecosystem.config.cjs
 
             pnpm install --frozen-lockfile
             pnpm run build
-            pm2 startOrRestart ecosystem.config.cjs --only reactedge-go-frontend --update-env
+            pm2 startOrRestart ecosystem.config.cjs --update-env
             pm2 save
           EOF

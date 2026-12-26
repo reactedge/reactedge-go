@@ -1,6 +1,10 @@
+import type { Metadata } from "next";
 import { CookieConsent } from "@reactedge/cookie-consent";
+import { siteUrl } from "./site";
 import "@/styles/globals.css";
 import "@reactedge/cookie-consent/styles.css";
+
+export const metadata: Metadata = { metadataBase: new URL(siteUrl) };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

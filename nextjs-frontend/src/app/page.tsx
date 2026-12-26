@@ -5,14 +5,18 @@ import CategoryFaq from "./reactedge/widgets/CategoryFaq";
 import { siteUrl } from "./site";
 import "@/styles/faq.css";
 
-const title = "ReactEdge Go | Frequently asked questions";
-const description = "Learn how ReactEdge Go brings reusable widgets and AI coding agent skills together in a Next.js starter project.";
+const title = "ReactEdge Go | Next.js Starter for AI Coding Agents";
+const description =
+  "Build a Next.js site with reusable ReactEdge widgets and six skills for AI coding agents. Explore the working FAQ example and customise its content with JSON.";
+const url = new URL("/", siteUrl);
 
 export const metadata: Metadata = {
+  applicationName: "ReactEdge Go",
   title,
   description,
-  alternates: { canonical: siteUrl },
-  openGraph: { title, description, url: siteUrl, type: "website" },
+  alternates: { canonical: url },
+  openGraph: { title, description, url, siteName: "ReactEdge Go", type: "website", locale: "en_GB" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function Home() {

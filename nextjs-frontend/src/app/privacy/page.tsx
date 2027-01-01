@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CardContent from "@/components/CardContent";
+import JsonLdBlock from "../reactedge/widgets/JsonLdBlock";
 import { siteUrl } from "../site";
 
 const title = "Privacy and cookies";
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
 export default function Privacy() {
   return (
     <main>
+      <JsonLdBlock page="page-privacy" title={title} description={description} />
       <CardContent>
         <h1 className="text-3xl font-bold">Privacy and cookies</h1>
         <section id="cookies" className="my-6 space-y-3">

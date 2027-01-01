@@ -4,3 +4,4 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - '@reactedge/categoryfaq@1.0.1'
   - '@reactedge/cookie-consent@1.3.2'
+  - '@reactedge/jsonldblock@0.0.1'

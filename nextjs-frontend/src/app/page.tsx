@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import CardContent from "@/components/CardContent";
 import HeroCard from "@/components/HeroCard";
 import CategoryFaq from "./reactedge/widgets/CategoryFaq";
+import JsonLdBlock from "./reactedge/widgets/JsonLdBlock";
 import { siteUrl } from "./site";
 import "@/styles/faq.css";
 
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <main>
+      <JsonLdBlock page="page-home" title={title} description={description} image={`${siteUrl}/opengraph-image`} />
       <HeroCard>
         <h1>ReactEdge <span>Go</span></h1>
         <p>A Next.js starter for building sites with reusable widgets and AI coding agents.</p>

@@ -8,7 +8,7 @@ import "@/styles/faq.css";
 
 const title = "ReactEdge Go | Next.js Starter for AI Coding Agents";
 const description =
-  "Build a Next.js site with reusable ReactEdge widgets and six skills for AI coding agents. Explore the working FAQ example and customise its content with JSON.";
+  "Build a Next.js site with reusable ReactEdge widgets and skills for AI coding agents. Explore the working FAQ example and customise its content with JSON.";
 const url = new URL("/", siteUrl);
 
 export const metadata: Metadata = {

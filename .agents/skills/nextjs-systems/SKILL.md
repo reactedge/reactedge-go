@@ -15,9 +15,9 @@ https://github.com/reactedge/cafe-french-club
 
 ## Envrionment Variables
 
-- Adapt `ecosystem.config.cjs` from the reference project for PM2.
+- Follow [pm2](../pm2/SKILL.md) for `ecosystem.config.cjs`.
 - Configure the Next.js listening port through `PORT`.
-- Configure the environment mode through `NODE_ENV`.
+- Keep `NODE_ENV` fixed to `production` in the PM2 configuration.
 - Keep application names and deployment-specific settings configurable.
 - Document required environment variables in `.env.example`.
 - Never commit credentials or environment-specific secrets.

@@ -44,3 +44,8 @@ ReactEdge owns widget behaviour, package builds and SSR components.
 
 Use [ci](.agents/skills/CI/SKILL.md) for continuous integration
 and deployment configuration.
+
+## PM2
+
+Use [pm2](.agents/skills/pm2/SKILL.md) for the production process and
+environment variables defined in `nextjs-frontend/ecosystem.config.cjs`.

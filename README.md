@@ -41,7 +41,7 @@ Save the file and check the homepage. To see how the feature fits together, foll
 
 ## Work with a coding agent
 
-Open the repository root in your coding agent so it can read [AGENTS.md](AGENTS.md). The six skills cover Next.js architecture, design, semantic JSX, SEO, ReactEdge integration and continuous integration.
+Open the repository root in your coding agent so it can read [AGENTS.md](AGENTS.md). The project skills cover Next.js architecture, design, semantic JSX, SEO, ReactEdge integration, continuous integration and [PM2 configuration](.agents/skills/pm2/SKILL.md).
 
 Start with a business brief. For example, try this prompt.
 
